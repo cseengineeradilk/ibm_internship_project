@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply transition-colors duration-300 antialiased font-sans text-slate-800 bg-slate-50 dark:text-slate-100 dark:bg-slate-950;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/40;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-slate-900/75 backdrop-blur-lg border border-slate-200/50 dark:border-slate-800/40 shadow-xl;
+}
+
+.glass-card-hover {
+  @apply hover:bg-white/95 dark:hover:bg-slate-900/90 transition-all duration-300 border border-slate-200/50 dark:border-slate-800/50 hover:shadow-2xl hover:border-brand-500/30 dark:hover:border-brand-500/30;
+}
+
+.glass-nav {
+  @apply sticky top-0 z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md border-b border-slate-200/40 dark:border-slate-800/40;
+}
+
+/* Input Styles */
+.form-input {
+  @apply w-full px-4 py-2 bg-slate-100/50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all duration-200;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600;
+}
+
+/* Typing Indicator Animation */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  @apply bg-slate-400 dark:bg-slate-500;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Code block markdown formatting styling */
+.prose pre {
+  @apply bg-slate-900 text-slate-100 rounded-xl p-4 my-3 overflow-x-auto border border-slate-800 shadow-inner;
+}
+
+.prose code {
+  @apply font-mono text-sm px-1.5 py-0.5 rounded bg-slate-200/60 dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-semibold;
+}
+
+.prose pre code {
+  @apply p-0 bg-transparent text-slate-100 font-normal;
+}
+
+.prose p {
+  @apply mb-3 leading-relaxed text-sm md:text-base;
+}
+
+.prose ul {
+  @apply list-disc list-inside mb-3 space-y-1 text-sm md:text-base;
+}
+
+.prose ol {
+  @apply list-decimal list-inside mb-3 space-y-1 text-sm md:text-base;
+}
+
+.prose li {
+  @apply ml-2;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply font-bold text-slate-900 dark:text-white mt-4 mb-2;
+}
+
+.prose h1 { @apply text-xl; }
+.prose h2 { @apply text-lg; }
+.prose h3 { @apply text-base; }
+
+.prose a {
+  @apply text-brand-600 dark:text-brand-400 underline hover:text-brand-700 dark:hover:text-brand-300;
+}

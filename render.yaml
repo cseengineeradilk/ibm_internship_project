@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: supportgenie-ai-backend
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    rootDir: backend
+    envVars:
+      - key: PROJECT_NAME
+        value: SupportGenie AI
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        value: sqlite:///./supportgenie.db
+      - key: OPENAI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENAI_MODEL
+        value: openai/gpt-4o-mini
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "20"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
